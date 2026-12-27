@@ -1,0 +1,111 @@
+{
+  "protocol" : "OBS-MESSAGING-V1",
+  "comment" : "Test-only keys and identifiers. Regenerate with: mvn test -Dgolden.write=true",
+  "keys" : {
+    "auth" : "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE=",
+    "corporate" : "AgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgI="
+  },
+  "valid" : [ {
+    "name" : "command to participant",
+    "envelope" : "{\"messageId\":\"01920000-0000-7000-8000-00000000c001\",\"workflowId\":\"01920000-0000-7000-8000-00000000a001\",\"commandId\":\"01920000-0000-7000-8000-00000000c001\",\"source\":\"onboarding\",\"target\":\"auth\",\"operation\":\"AUTH_PROVISION\",\"outcome\":\"COMMAND\",\"payload\":\"AQEBAQEBAQEBAQEB1RbW/gyZJZCFyGL8wFhuy3JQFw3367Apa/6B8CppKbJWW+s=\"}",
+    "receiver" : "auth",
+    "body" : "Z29sZGVuIGNvbW1hbmQgYm9keQ==",
+    "fingerprint" : "fb4424618f90aa7b852979aa3aebb6522dfc26f2f039f4be4a038578fd144a84",
+    "topic" : "obs.onboarding.commands.auth.v1",
+    "recordKey" : "01920000-0000-7000-8000-00000000a001"
+  }, {
+    "name" : "success reply to coordinator",
+    "envelope" : "{\"messageId\":\"01920000-0000-7000-8000-00000000d001\",\"workflowId\":\"01920000-0000-7000-8000-00000000a001\",\"commandId\":\"01920000-0000-7000-8000-00000000c001\",\"source\":\"auth\",\"target\":\"onboarding\",\"operation\":\"AUTH_PROVISION\",\"outcome\":\"SUCCESS\",\"payload\":\"AgICAgICAgICAgICYLmlLS854Y+2vNCxfMWt1tv6u94pzfXkZ0GXAsDqjKs9\"}",
+    "receiver" : "onboarding",
+    "body" : "Z29sZGVuIHJlcGx5IGJvZHk=",
+    "fingerprint" : "bf448acd6b68913e77a4ae1921ec1f9fa2f8ac9002bc2c11edc03a17695646ee",
+    "topic" : "obs.onboarding.replies.v1",
+    "recordKey" : "01920000-0000-7000-8000-00000000a001"
+  }, {
+    "name" : "rejected reply carries a safe code",
+    "envelope" : "{\"messageId\":\"01920000-0000-7000-8000-00000000d002\",\"workflowId\":\"01920000-0000-7000-8000-00000000a001\",\"commandId\":\"01920000-0000-7000-8000-00000000c001\",\"source\":\"auth\",\"target\":\"onboarding\",\"operation\":\"AUTH_PROVISION\",\"outcome\":\"REJECTED\",\"payload\":\"AwMDAwMDAwMDAwMDqi5Y36DKeD3yvaorg05h7PCojEs2+oSvazkb7+y15IE=\"}",
+    "receiver" : "onboarding",
+    "body" : "Uk9MRV9OT1RfQUxMT1dFRA==",
+    "fingerprint" : "65458a7367c409aa4523d5391d4dee3f957f879e7f8aa54ba058b740ec972a9c",
+    "topic" : "obs.onboarding.replies.v1",
+    "recordKey" : "01920000-0000-7000-8000-00000000a001"
+  }, {
+    "name" : "command with empty body",
+    "envelope" : "{\"messageId\":\"01920000-0000-7000-8000-00000000c002\",\"workflowId\":\"01920000-0000-7000-8000-00000000a001\",\"commandId\":\"01920000-0000-7000-8000-00000000c002\",\"source\":\"onboarding\",\"target\":\"corporate\",\"operation\":\"CORPORATE_CHECK\",\"outcome\":\"COMMAND\",\"payload\":\"BAQEBAQEBAQEBAQEAwvvGYh++4ezYajd1Cm9Cg==\"}",
+    "receiver" : "corporate",
+    "body" : "",
+    "fingerprint" : "b9869a78e1a68bab64c41e4edb67c2ca2e2fc3e7c6450dbb30fe1c6b79dde060",
+    "topic" : "obs.onboarding.commands.corporate.v1",
+    "recordKey" : "01920000-0000-7000-8000-00000000a001"
+  } ],
+  "invalid" : [ {
+    "name" : "unknown field",
+    "envelope" : "{\"messageId\":\"01920000-0000-7000-8000-00000000c001\",\"workflowId\":\"01920000-0000-7000-8000-00000000a001\",\"commandId\":\"01920000-0000-7000-8000-00000000c001\",\"source\":\"onboarding\",\"target\":\"auth\",\"operation\":\"AUTH_PROVISION\",\"outcome\":\"COMMAND\",\"unknown\":\"x\",\"payload\":\"AQEBAQEBAQEBAQEB1RbW/gyZJZCFyGL8wFhuy3JQFw3367Apa/6B8CppKbJWW+s=\"}",
+    "stage" : "DECODE",
+    "error" : "MESSAGING_INVALID_ENVELOPE"
+  }, {
+    "name" : "duplicate field",
+    "envelope" : "{\"messageId\":\"01920000-0000-7000-8000-00000000c001\",\"workflowId\":\"01920000-0000-7000-8000-00000000a001\",\"commandId\":\"01920000-0000-7000-8000-00000000c001\",\"source\":\"onboarding\",\"target\":\"auth\",\"operation\":\"AUTH_PROVISION\",\"outcome\":\"COMMAND\",\"operation\":\"AUTH_PROVISION\",\"payload\":\"AQEBAQEBAQEBAQEB1RbW/gyZJZCFyGL8wFhuy3JQFw3367Apa/6B8CppKbJWW+s=\"}",
+    "stage" : "DECODE",
+    "error" : "MESSAGING_INVALID_ENVELOPE"
+  }, {
+    "name" : "trailing content",
+    "envelope" : "{\"messageId\":\"01920000-0000-7000-8000-00000000c001\",\"workflowId\":\"01920000-0000-7000-8000-00000000a001\",\"commandId\":\"01920000-0000-7000-8000-00000000c001\",\"source\":\"onboarding\",\"target\":\"auth\",\"operation\":\"AUTH_PROVISION\",\"outcome\":\"COMMAND\",\"payload\":\"AQEBAQEBAQEBAQEB1RbW/gyZJZCFyGL8wFhuy3JQFw3367Apa/6B8CppKbJWW+s=\"}{}",
+    "stage" : "DECODE",
+    "error" : "MESSAGING_INVALID_ENVELOPE"
+  }, {
+    "name" : "identifier is not a UUIDv7",
+    "envelope" : "{\"messageId\":\"01920000-0000-7000-8000-00000000c001\",\"workflowId\":\"55a54008-ad1b-3589-aa21-0d2629c1df41\",\"commandId\":\"01920000-0000-7000-8000-00000000c001\",\"source\":\"onboarding\",\"target\":\"auth\",\"operation\":\"AUTH_PROVISION\",\"outcome\":\"COMMAND\",\"payload\":\"AQEBAQEBAQEBAQEB1RbW/gyZJZCFyGL8wFhuy3JQFw3367Apa/6B8CppKbJWW+s=\"}",
+    "stage" : "DECODE",
+    "error" : "MESSAGING_INVALID_ENVELOPE"
+  }, {
+    "name" : "upper-case identifier",
+    "envelope" : "{\"messageId\":\"01920000-0000-7000-8000-00000000c001\",\"workflowId\":\"01920000-0000-7000-8000-00000000A001\",\"commandId\":\"01920000-0000-7000-8000-00000000c001\",\"source\":\"onboarding\",\"target\":\"auth\",\"operation\":\"AUTH_PROVISION\",\"outcome\":\"COMMAND\",\"payload\":\"AQEBAQEBAQEBAQEB1RbW/gyZJZCFyGL8wFhuy3JQFw3367Apa/6B8CppKbJWW+s=\"}",
+    "stage" : "DECODE",
+    "error" : "MESSAGING_INVALID_ENVELOPE"
+  }, {
+    "name" : "command whose commandId differs from messageId",
+    "envelope" : "{\"messageId\":\"01920000-0000-7000-8000-00000000c001\",\"workflowId\":\"01920000-0000-7000-8000-00000000a001\",\"commandId\":\"01920000-0000-7000-8000-00000000c002\",\"source\":\"onboarding\",\"target\":\"auth\",\"operation\":\"AUTH_PROVISION\",\"outcome\":\"COMMAND\",\"payload\":\"AQEBAQEBAQEBAQEB1RbW/gyZJZCFyGL8wFhuy3JQFw3367Apa/6B8CppKbJWW+s=\"}",
+    "stage" : "DECODE",
+    "error" : "MESSAGING_INVALID_ENVELOPE"
+  }, {
+    "name" : "reply sent by the coordinator",
+    "envelope" : "{\"messageId\":\"01920000-0000-7000-8000-00000000d001\",\"workflowId\":\"01920000-0000-7000-8000-00000000a001\",\"commandId\":\"01920000-0000-7000-8000-00000000c001\",\"source\":\"onboarding\",\"target\":\"auth\",\"operation\":\"AUTH_PROVISION\",\"outcome\":\"SUCCESS\",\"payload\":\"AgICAgICAgICAgICYLmlLS854Y+2vNCxfMWt1tv6u94pzfXkZ0GXAsDqjKs9\"}",
+    "stage" : "DECODE",
+    "error" : "MESSAGING_INVALID_ENVELOPE"
+  }, {
+    "name" : "unknown outcome",
+    "envelope" : "{\"messageId\":\"01920000-0000-7000-8000-00000000c001\",\"workflowId\":\"01920000-0000-7000-8000-00000000a001\",\"commandId\":\"01920000-0000-7000-8000-00000000c001\",\"source\":\"onboarding\",\"target\":\"auth\",\"operation\":\"AUTH_PROVISION\",\"outcome\":\"CONSUMED\",\"payload\":\"AQEBAQEBAQEBAQEB1RbW/gyZJZCFyGL8wFhuy3JQFw3367Apa/6B8CppKbJWW+s=\"}",
+    "stage" : "DECODE",
+    "error" : "MESSAGING_INVALID_ENVELOPE"
+  }, {
+    "name" : "operation changed after sealing",
+    "envelope" : "{\"messageId\":\"01920000-0000-7000-8000-00000000c001\",\"workflowId\":\"01920000-0000-7000-8000-00000000a001\",\"commandId\":\"01920000-0000-7000-8000-00000000c001\",\"source\":\"onboarding\",\"target\":\"auth\",\"operation\":\"AUTH_DEPROVISION\",\"outcome\":\"COMMAND\",\"payload\":\"AQEBAQEBAQEBAQEB1RbW/gyZJZCFyGL8wFhuy3JQFw3367Apa/6B8CppKbJWW+s=\"}",
+    "stage" : "OPEN",
+    "error" : "MESSAGING_INVALID_ENCRYPTED_PAYLOAD",
+    "receiver" : "auth",
+    "receiverKeys" : {
+      "auth" : "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE=",
+      "corporate" : "AgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgI="
+    }
+  }, {
+    "name" : "workflow changed after sealing",
+    "envelope" : "{\"messageId\":\"01920000-0000-7000-8000-00000000c001\",\"workflowId\":\"01920000-0000-7000-8000-00000000a002\",\"commandId\":\"01920000-0000-7000-8000-00000000c001\",\"source\":\"onboarding\",\"target\":\"auth\",\"operation\":\"AUTH_PROVISION\",\"outcome\":\"COMMAND\",\"payload\":\"AQEBAQEBAQEBAQEB1RbW/gyZJZCFyGL8wFhuy3JQFw3367Apa/6B8CppKbJWW+s=\"}",
+    "stage" : "OPEN",
+    "error" : "MESSAGING_INVALID_ENCRYPTED_PAYLOAD",
+    "receiver" : "auth",
+    "receiverKeys" : {
+      "auth" : "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE=",
+      "corporate" : "AgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgI="
+    }
+  }, {
+    "name" : "opened with another participant key",
+    "envelope" : "{\"messageId\":\"01920000-0000-7000-8000-00000000c001\",\"workflowId\":\"01920000-0000-7000-8000-00000000a001\",\"commandId\":\"01920000-0000-7000-8000-00000000c001\",\"source\":\"onboarding\",\"target\":\"auth\",\"operation\":\"AUTH_PROVISION\",\"outcome\":\"COMMAND\",\"payload\":\"AQEBAQEBAQEBAQEB1RbW/gyZJZCFyGL8wFhuy3JQFw3367Apa/6B8CppKbJWW+s=\"}",
+    "stage" : "OPEN",
+    "error" : "MESSAGING_INVALID_ENCRYPTED_PAYLOAD",
+    "receiver" : "auth",
+    "receiverKeys" : {
+      "auth" : "Y2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2NjY2M="
+    }
+  } ]
+}
