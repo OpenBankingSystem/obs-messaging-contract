@@ -1,7 +1,7 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <!-- The Boot parent only manages versions; the contract itself uses no Spring, Kafka or database API. -->
-  <parent><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-parent</artifactId><version>4.0.8</version><relativePath/></parent>
+  <parent><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-parent</artifactId><version>4.0.11</version><relativePath/></parent>
   <groupId>ua.obs</groupId><artifactId>obs-messaging-contract</artifactId><version>0.1.0-SNAPSHOT</version>
   <description>Wire contract of the onboarding command/reply protocol: envelope, encryption, routing, topics, golden vectors.</description>
   <properties><java.version>25</java.version></properties>
